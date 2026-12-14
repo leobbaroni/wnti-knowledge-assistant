@@ -1,111 +1,96 @@
-const film = document.querySelector('#film');
-const video = document.querySelector('#trailer');
+const video = document.querySelector('#screen');
 const play = document.querySelector('#play');
-const rail = document.querySelector('.chapters');
-const chapters = [...rail.querySelectorAll('.chapter')];
+const swap = document.querySelector('#switch');
+const fallback = document.querySelector('#fallback');
 const issue = document.querySelector('#issue');
-const description = document.querySelector('#description');
-let pendingTime;
-let stillTime;
+const captions = document.querySelector('#captions');
+const films = {
+  trailer: {
+    poster: video.getAttribute('poster'),
+    title: video.getAttribute('aria-label'),
+    label: 'Play trailer',
+    duration: '00:22'
+  },
+  walkthrough: {
+    poster: 'media/one-line.webp',
+    title: 'WNTI Knowledge Assistant narrated demo, 56 seconds',
+    label: 'Play narrated demo',
+    duration: '00:56'
+  }
+};
+let current = 'trailer';
 
-function showIssue() {
+function updateButton(button, film) {
+  button.querySelector('.label').textContent = film.label;
+  button.querySelector('.duration').textContent = film.duration;
+  if (film === films.walkthrough) button.setAttribute('aria-describedby', 'voice');
+  else button.removeAttribute('aria-describedby');
+}
+
+function showFallback() {
+  fallback.hidden = false;
   issue.hidden = false;
   video.controls = true;
   play.hidden = true;
 }
 
-function highlight() {
-  const active = chapters.filter(button => video.currentTime >= Number(button.dataset.start)).pop();
-  for (const button of chapters) {
-    if (button === active && !video.ended) button.setAttribute('aria-current', 'time');
-    else button.removeAttribute('aria-current');
+function selectFilm(name) {
+  video.pause();
+  video.controls = false;
+  video.poster = films[name].poster;
+  video.setAttribute('aria-label', films[name].title);
+  video.replaceChildren();
+  if (name === 'walkthrough') video.append(captions.content.cloneNode(true));
+  video.src = document.getElementById(name).href;
+  video.load();
+  current = name;
+  updateButton(play, films[name]);
+  updateButton(swap, films[name === 'trailer' ? 'walkthrough' : 'trailer']);
+  fallback.hidden = true;
+  play.hidden = false;
+}
+
+function bringIntoView() {
+  const box = video.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > window.innerHeight) {
+    video.scrollIntoView({ block: 'center' });
   }
 }
 
-function cue(chapter, startPlayback) {
-  window.removeEventListener('load', cueInitialFrame);
-  if (startPlayback) stillTime = undefined;
-  const fromPoster = document.activeElement === play;
-  play.hidden = startPlayback;
-  video.controls = startPlayback;
-  issue.hidden = true;
-  if (fromPoster && startPlayback) video.focus({ preventScroll: true });
-
-  if (chapter) {
-    if (!startPlayback) {
-      // Keep native controls off the cited passage until the visitor starts playback.
-      video.pause();
-      play.classList.add('still');
-      play.setAttribute('aria-label', 'Play from this frame');
-      play.focus({ preventScroll: true });
-    }
-    const time = Number(startPlayback ? chapter.dataset.start : chapter.dataset.still);
-    if (!startPlayback) stillTime = time;
-    if (video.readyState === HTMLMediaElement.HAVE_NOTHING) {
-      pendingTime = time;
-      video.preload = 'auto';
-      video.load();
-    } else {
-      video.currentTime = time;
-    }
-    const rect = video.getBoundingClientRect();
-    if (!startPlayback || rect.top < 0 || rect.bottom > innerHeight) {
-      film.scrollIntoView({ block: 'start' });
-    }
-  }
-  if (startPlayback) {
-    video.play().catch(error => {
-      // Native controls stay available if the browser requires a second tap.
-      if (!['NotAllowedError', 'AbortError'].includes(error.name)) showIssue();
-    });
-  }
+function startFilm() {
+  play.hidden = true;
+  video.controls = true;
+  video.focus({ preventScroll: true });
+  bringIntoView();
+  video.play().catch(error => {
+    // Switching films can cancel a pending play request.
+    if (error.name !== 'AbortError') showFallback();
+  });
 }
 
-function openFragment() {
-  if (location.hash === '#description') {
-    description.open = true;
-    description.scrollIntoView();
-    return;
+function openLink() {
+  if (location.hash === '#walkthrough' || location.hash === '#trailer') {
+    selectFilm(location.hash.slice(1));
+    bringIntoView();
   }
-  const target = chapters.find(button => '#' + button.id === location.hash);
-  if (target && !rail.hidden) cue(target, false);
 }
 
 if (video.canPlayType('video/mp4') && !video.error) {
   video.controls = false;
+  fallback.hidden = true;
   play.hidden = false;
-  rail.hidden = false;
-  play.addEventListener('click', () => cue(null, true));
-  for (const chapter of chapters) {
-    chapter.addEventListener('click', () => {
-      history.replaceState(null, '', '#' + chapter.id);
-      cue(chapter, true);
-    });
-  }
-  video.addEventListener('timeupdate', highlight);
-  video.addEventListener('seeking', highlight);
-  video.addEventListener('seeked', () => {
-    // Some mobile players reset to frame zero when the decoder opens. Retry once.
-    const time = stillTime;
-    stillTime = undefined;
-    if (time !== undefined && video.paused && Math.abs(video.currentTime - time) > 0.1) {
-      video.currentTime = time;
-    }
+  swap.hidden = false;
+  play.addEventListener('click', startFilm);
+  swap.addEventListener('click', () => {
+    selectFilm(current === 'trailer' ? 'walkthrough' : 'trailer');
+    history.replaceState(null, '', '#' + current);
+    startFilm();
   });
-  video.addEventListener('loadedmetadata', () => {
-    if (pendingTime !== undefined) {
-      video.currentTime = pendingTime;
-      pendingTime = undefined;
-    }
+  video.addEventListener('error', () => {
+    if (video.error) showFallback();
   });
-  video.addEventListener('error', showIssue);
+  window.addEventListener('hashchange', openLink);
+  openLink();
 } else {
-  showIssue();
+  showFallback();
 }
-
-window.addEventListener('hashchange', openFragment);
-// Finish the browser's initial fragment jump and video layout before seeking.
-function cueInitialFrame() {
-  if (location.hash) requestAnimationFrame(() => requestAnimationFrame(openFragment));
-}
-window.addEventListener('load', cueInitialFrame, { once: true });

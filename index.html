@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WNTI Knowledge Assistant | A research project with Nova SBE</title>
-  <meta name="description" content="Watch a 22-second film about a research prototype for checking nuclear transport answers against their sources. Explore the study and meet the team.">
+  <meta name="description" content="How a Nova SBE team built a drafting assistant for nuclear transport specialists and tested six ways to answer questions with the World Nuclear Transport Institute.">
   <link rel="canonical" href="https://leobbaroni.github.io/wnti-knowledge-assistant/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WNTI Knowledge Assistant">
-  <meta property="og:description" content="See how one citation can change an answer about nuclear transport. A 22-second film and a short study from Nova SBE and WNTI.">
+  <meta property="og:description" content="A Nova SBE research project with WNTI. Explore the sources behind a nuclear transport answer and what six workflows revealed across 300 drafts.">
   <meta property="og:url" content="https://leobbaroni.github.io/wnti-knowledge-assistant/">
   <meta property="og:image" content="https://leobbaroni.github.io/wnti-knowledge-assistant/media/poster.jpg">
   <meta property="og:image:width" content="1440">
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="One question. Mint-green pages fan out beside the title of the WNTI Knowledge Assistant film.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WNTI Knowledge Assistant">
-  <meta name="twitter:description" content="Follow a nuclear transport question from the first draft to expert review in 22 seconds.">
+  <meta name="twitter:description" content="How a Nova SBE team built a drafting assistant for WNTI and compared six workflows across 300 answers.">
   <meta name="twitter:image" content="https://leobbaroni.github.io/wnti-knowledge-assistant/media/poster.jpg">
   <meta name="twitter:image:alt" content="One question. Mint-green pages fan out beside the title of the WNTI Knowledge Assistant film.">
   <link rel="icon" href="media/fold.svg" type="image/svg+xml">
@@ -28,7 +28,8 @@
   <header class="wrap masthead">
     <h1><img src="media/fold.svg" width="42" height="42" alt="">WNTI Knowledge Assistant</h1>
     <nav aria-label="Project">
-      <a href="#study">Study</a>
+      <a href="#system">System</a>
+      <a href="#study">Research</a>
       <a href="#team">Team</a>
       <a href="https://github.com/leobbaroni/wnti-knowledge-assistant">GitHub
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -38,81 +39,87 @@
     </nav>
   </header>
   <main>
-    <section class="wrap" id="film" aria-label="Project trailer">
-      <div class="cinema">
-        <div class="player">
-          <video id="trailer" controls playsinline preload="none" poster="media/cover.webp"
-                 src="media/trailer.mp4" aria-label="WNTI Knowledge Assistant trailer, 22 seconds, music only"
-                 aria-details="description">
-            <a href="media/trailer.mp4">Open the trailer (MP4)</a>
-          </video>
-          <button type="button" id="play" aria-controls="trailer" hidden>
+    <section class="wrap cinema" id="film" aria-labelledby="about">
+      <div class="player">
+        <video id="screen" controls playsinline preload="none" poster="media/cover.webp"
+               src="media/trailer.mp4" aria-label="WNTI Knowledge Assistant trailer, 22 seconds, music only">
+          <a href="media/trailer.mp4">Open the trailer (MP4)</a>
+        </video>
+        <template id="captions">
+          <track kind="captions" label="English" srclang="en" src="media/walkthrough.en.vtt">
+        </template>
+        <button type="button" id="play" aria-controls="screen" hidden>
+          <span class="disc">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path id="triangle" d="M6 4.7a1.5 1.5 0 0 1 2.26-1.3l12.2 7.3a1.5 1.5 0 0 1 0 2.6l-12.2 7.3A1.5 1.5 0 0 1 6 19.3Z"/>
+            </svg>
+          </span>
+          <span class="label">Play trailer</span> <span class="duration">00:22</span>
+        </button>
+      </div>
+      <div class="introduction">
+        <div>
+          <h2 id="about">A draft you can <em>check.</em></h2>
+          <p>Specialists at the World Nuclear Transport Institute answer members’ questions about nuclear liability and insurance. At Nova SBE, we built an AI assistant that drafts a reply and puts the passages it cites beside the text for expert review.</p>
+        </div>
+        <div class="alternative">
+          <button type="button" id="switch" aria-controls="screen" aria-describedby="voice" hidden>
             <span class="disc">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M6 4.7a1.5 1.5 0 0 1 2.26-1.3l12.2 7.3a1.5 1.5 0 0 1 0 2.6l-12.2 7.3A1.5 1.5 0 0 1 6 19.3Z"/>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <use href="#triangle"/>
               </svg>
             </span>
-            Play trailer <span class="duration">00:22</span>
+            <span class="label">Play narrated demo</span> <span class="duration">00:56</span>
           </button>
+          <div id="fallback" role="status">
+            <p id="issue" hidden>The film couldn’t play here. Open either video directly.</p>
+            <a id="trailer" href="media/trailer.mp4">Trailer (MP4)</a>
+            <a id="walkthrough" href="media/walkthrough.mp4">Narrated demo (MP4)</a>
+            <a href="media/walkthrough.en.vtt">English captions</a>
+          </div>
+          <p id="voice">The demo uses Leonardo Beça Baroni’s AI voice and has English captions.</p>
         </div>
-        <aside class="chapters" aria-labelledby="chapters-title" hidden>
-          <h2 id="chapters-title">Chapters</h2>
-          <button type="button" id="ask" class="chapter" data-start="3.75" data-still="5.3" aria-controls="trailer">
-            <img src="media/ask.webp" width="480" height="270" alt="">
-            <span>Ask a question <time datetime="PT3.75S">00:04</time></span>
-          </button>
-          <button type="button" id="source" class="chapter" data-start="6.85" data-still="10.95" aria-controls="trailer">
-            <img src="media/source.webp" width="480" height="270" alt="">
-            <span>Trace the source <time datetime="PT6.85S">00:07</time></span>
-          </button>
-          <button type="button" id="exception" class="chapter" data-start="12" data-still="14.32" aria-controls="trailer">
-            <img src="media/exception.webp" width="480" height="270" alt="">
-            <span>Check the exception <time datetime="PT12S">00:12</time></span>
-          </button>
-          <button type="button" id="review" class="chapter" data-start="15" data-still="16.5" aria-controls="trailer">
-            <img src="media/review.webp" width="480" height="270" alt="">
-            <span>Share for review <time datetime="PT15S">00:15</time></span>
-          </button>
-        </aside>
       </div>
-      <p id="issue" role="status" hidden>The trailer couldn’t play here. <a href="media/trailer.mp4">Open the MP4</a> or read the film description below.</p>
-      <noscript><p><a href="media/trailer.mp4">Open the trailer (MP4)</a></p></noscript>
-      <details id="description">
-        <summary>Film description</summary>
-        <p>Music plays throughout. There is no speech.</p>
-        <ol>
-          <li><time datetime="PT0S">00:00</time> Green pages unfold around the words “One question.” The collection contains 36,639 searchable passages.</li>
-          <li><time datetime="PT3.75S">00:04</time> A user asks, “Which transport modes does Directive 2008/68/EC cover?”</li>
-          <li><time datetime="PT6.85S">00:07</time> A citation beside “Road, rail and inland waterways” opens the highlighted passage in Article 1.</li>
-          <li><time datetime="PT12S">00:12</time> A lorry, train and cargo vessel give way to a ferry. The film flags an exception for harbour-only crossings.</li>
-          <li><time datetime="PT15S">00:15</time> A review copy includes the exception and the source. PDF and Word are available.</li>
-          <li><time datetime="PT18S">00:18</time> The closing credits show WNTI, Nova SBE and the three project team members listed below.</li>
-        </ol>
-      </details>
     </section>
 
     <section class="wrap story" aria-labelledby="question">
-      <h2 id="question">Does a <em>harbour ferry</em> count?</h2>
       <div class="copy">
-        <p>We built the assistant with the World Nuclear Transport Institute to help experts draft answers to nuclear transport questions and check the sources behind them.</p>
-        <p>In the film, the draft lists road, rail and inland waterways. A reviewer follows the citation to <a href="https://eur-lex.europa.eu/eli/dir/2008/68/oj/eng">Article 1 of Directive 2008/68/EC</a> and spots an exception for ferries that only cross a harbour.</p>
-        <p>The reviewer can add that detail, check the revised draft and share a copy in Word or PDF.</p>
+        <h2 id="question">Does a <em>harbour ferry</em> count?</h2>
+        <p>A shipper asks which modes of transport the EU directive on the inland transport of dangerous goods covers. The draft lists road, rail and inland waterways. For a ferry operator, one detail is missing.</p>
+        <p>Following the citation to <a href="https://eur-lex.europa.eu/eli/dir/2008/68/oj/eng">Article 1 of Directive 2008/68/EC</a> reveals an exception for ferries whose entire journey consists of crossing an inland waterway or harbour.</p>
+        <p>The reviewer adds that qualification and cites the passage. The assistant checks the saved revision for citation problems. An expert decides whether to approve it for external use.</p>
         <p class="note">This academic prototype supports expert review. The example is illustrative and does not constitute legal advice.</p>
+      </div>
+      <img src="media/transport.webp" width="1920" height="1080" alt="The three transport modes illustrated by a lorry, a train and a cargo ship.">
+    </section>
+
+    <section class="wrap method" id="system" aria-labelledby="method-title">
+      <h2 id="method-title">How a passage reaches the <em>draft</em></h2>
+      <div class="copy">
+        <p>We turned 230 document packages into 36,639 searchable passages. We linked short excerpts back to complete legal provisions so a reviewer could see a rule in context. For reports and guidance, we used headings and section boundaries to divide the text.</p>
+        <p>The assistant combines exact wording, such as a directive number, with matches based on meaning. It can also follow references to related provisions before choosing which evidence to send to the drafting model.</p>
+        <a class="more" href="https://github.com/leobbaroni/wnti-knowledge-assistant/blob/main/docs/system.md">Explore the system and review process</a>
       </div>
     </section>
 
     <section id="study" aria-labelledby="study-title">
       <div class="wrap findings">
-        <div>
+        <div class="research-question">
           <h2 id="study-title">What the study <em>found</em></h2>
-          <p>For 35 questions, we kept the initial search fixed and changed how the assistant selected passages from the results. The evidence sent to the drafting stage covered 73 of 111 required facts, up from 54.</p>
+          <p>When a draft leaves out an exception, did the model ever see the relevant passage? And would asking it to revise the answer help? We tested those stages separately.</p>
+        </div>
+        <div class="selection">
+          <h3>Which facts reached the model?</h3>
+          <p>Across 35 questions, we kept the initial search results fixed and changed how the assistant selected passages. The evidence sent to the model covered 73 of 111 required facts, up from 54. This test stopped before drafting.</p>
         </div>
         <img src="media/coverage.svg" width="960" height="360" alt="The share of required facts reaching the drafting stage rose from 54 of 111 (49%) to 73 of 111 (66%).">
         <div class="comparison">
           <h3>Was revision worth the cost?</h3>
           <div>
-            <p>We compared 300 answers from six workflows on the same 50 questions. For the five workflows that searched the collection, we scored factual support, citations, coverage and caveats.</p>
-            <p>Compared with a single optimised pass, self-revision gained 0.026 on a scale from zero to one and used 60% more tokens. We also asked for fuller answers, so we couldn’t isolate the effect of revision. <strong>We recommend one optimised pass by default.</strong></p>
+            <p>We compared 300 answers to 50 questions. One workflow used the model’s own knowledge. Five searched the collection. We scored those 250 drafts on support for claims, citation choice, coverage and caveats.</p>
+            <p>Only self-refinement significantly outscored the optimised single pass. It gained 0.026 on a scale from zero to one and used 60% more tokens. Estimated model costs rose from $0.12 to $0.20 per answer. We also requested fuller answers, so the gain may reflect both length and revision.</p>
+            <p><strong>We recommend one optimised retrieval pass by default.</strong> We would reserve revision for cases where an omission could change the meaning of the reply.</p>
+            <a class="more" href="https://github.com/leobbaroni/wnti-knowledge-assistant/tree/main/research">Read the methods and compare all six workflows</a>
           </div>
         </div>
       </div>
@@ -122,9 +129,9 @@
       <h2 id="team-title">The team</h2>
       <p>Master’s in Business Analytics, 2026<br>Nova School of Business and Economics</p>
       <dl>
-        <div><dt>Robert Connor Brown</dt><dd>Assistant and workflows</dd></div>
-        <div><dt>Matteo De Francesco</dt><dd>Corpus and retrieval</dd></div>
-        <div><dt>Leonardo Beça Baroni</dt><dd>Evaluation and analysis</dd></div>
+        <div><dt>Robert Connor Brown</dt><dd>Assistant architecture and review workflows</dd></div>
+        <div><dt>Matteo De Francesco</dt><dd>Document processing and passage selection</dd></div>
+        <div><dt>Leonardo Beça Baroni</dt><dd>Question bank, scoring and statistical analysis</dd></div>
       </dl>
     </section>
   </main>

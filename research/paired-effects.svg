@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520"
+     role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">Mean paired OEC score differences from A2, the optimised baseline</title>
+  <desc id="description">Points show each workflow minus A2. Bars show unadjusted 95% BCa intervals. A3 Iterative retrieval: +0.0208, [−0.0008, 0.0407]. A4 Ensemble: +0.0227, [−0.0065, 0.0546]. A5 Self-refinement: +0.0263, [0.0074, 0.0485].</desc>
+  <rect width="820" height="520" fill="#05282c"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="29" fill="#fff">
+    <path d="M304 23V365 M152 365H760" stroke="#9bc7bf" stroke-width="2" fill="none"/>
+    <g transform="translate(0 96)">
+      <text x="26" y="-35"><tspan font-weight="700">A3</tspan> Iterative retrieval</text>
+      <text x="348" y="-35" fill="#76ffc8" font-weight="700">+0.0208</text>
+      <text x="792" y="-35" text-anchor="end" fill="#d0ece4">[−0.0008, 0.0407]</text>
+      <path d="M297.92 0H613.32 M297.92 -11v22 M613.32 -11v22" stroke="#76ffc8" stroke-width="4"/>
+      <circle cx="462.08" r="11" fill="#76ffc8"/>
+    </g>
+    <g transform="translate(0 210)">
+      <text x="26" y="-35"><tspan font-weight="700">A4</tspan> Ensemble</text>
+      <text x="348" y="-35" fill="#76ffc8" font-weight="700">+0.0227</text>
+      <text x="792" y="-35" text-anchor="end" fill="#d0ece4">[−0.0065, 0.0546]</text>
+      <path d="M254.60 0H718.96 M254.60 -11v22 M718.96 -11v22" stroke="#76ffc8" stroke-width="4"/>
+      <circle cx="476.52" r="11" fill="#76ffc8"/>
+    </g>
+    <g transform="translate(0 324)">
+      <text x="26" y="-35"><tspan font-weight="700">A5</tspan> Self-refinement</text>
+      <text x="348" y="-35" fill="#76ffc8" font-weight="700">+0.0263</text>
+      <text x="792" y="-35" text-anchor="end" fill="#d0ece4">[0.0074, 0.0485]</text>
+      <path d="M360.24 0H672.60 M360.24 -11v22 M672.60 -11v22" stroke="#76ffc8" stroke-width="4"/>
+      <circle cx="503.88" r="11" fill="#76ffc8"/>
+    </g>
+    <g transform="translate(152 365)">
+      <path d="M0 0v9" stroke="#9bc7bf" stroke-width="2"/>
+      <text y="42" text-anchor="middle" fill="#d0ece4">−0.02</text>
+    </g>
+    <g transform="translate(304 365)">
+      <path d="M0 0v9" stroke="#9bc7bf" stroke-width="2"/>
+      <text y="42" text-anchor="middle" fill="#d0ece4">0</text>
+    </g>
+    <g transform="translate(456 365)">
+      <path d="M0 0v9" stroke="#9bc7bf" stroke-width="2"/>
+      <text y="42" text-anchor="middle" fill="#d0ece4">+0.02</text>
+    </g>
+    <g transform="translate(608 365)">
+      <path d="M0 0v9" stroke="#9bc7bf" stroke-width="2"/>
+      <text y="42" text-anchor="middle" fill="#d0ece4">+0.04</text>
+    </g>
+    <g transform="translate(760 365)">
+      <path d="M0 0v9" stroke="#9bc7bf" stroke-width="2"/>
+      <text y="42" text-anchor="middle" fill="#d0ece4">+0.06</text>
+    </g>
+    <text x="410" y="458" text-anchor="middle" font-weight="700">Mean paired OEC difference from A2</text>
+    <text x="410" y="495" text-anchor="middle" fill="#d0ece4">Unadjusted 95% BCa intervals</text>
+  </g>
+</svg>

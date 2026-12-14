@@ -3,36 +3,71 @@
 <a href="https://leobbaroni.github.io/wnti-knowledge-assistant/">
   <picture>
     <source media="(prefers-reduced-motion: no-preference)" srcset="media/preview.webp">
-    <img src="media/poster.jpg" width="100%" alt="Watch the WNTI Knowledge Assistant film, from a question about dangerous goods to a draft ready for review.">
+    <img src="media/poster.jpg" width="100%" alt="Play the WNTI Knowledge Assistant trailer on the project site.">
   </picture>
 </a>
 
-**[Watch the 22-second trailer with sound](https://leobbaroni.github.io/wnti-knowledge-assistant/)** · [Download the MP4](media/trailer.mp4?raw=true) · [Read the film description](https://leobbaroni.github.io/wnti-knowledge-assistant/#description)
+**[Watch the trailer · 22s](https://leobbaroni.github.io/wnti-knowledge-assistant/)** · **[Narrated walkthrough · 56s](https://leobbaroni.github.io/wnti-knowledge-assistant/#walkthrough)** · [System design](docs/system.md) · [Research and results](research/README.md)
 
-We built the WNTI Knowledge Assistant with the **World Nuclear Transport Institute**. It drafts answers to nuclear transport questions and lets experts check claims against the passages it cites.
+The **World Nuclear Transport Institute (WNTI)** answers members’ questions about transporting nuclear material. A specialist preparing a reply may need to reconcile a convention, national rules and insurance guidance. A single exception can change which rule applies.
 
-## What if the ferry only crosses a harbour?
+We built the WNTI Knowledge Assistant at **Nova School of Business and Economics** to help specialists prepare those replies. It searches a curated collection, drafts an answer with citations and lets a reviewer check the exact passages behind a claim.
 
-In the trailer, a reviewer asks which modes of transport [Directive 2008/68/EC](https://eur-lex.europa.eu/eli/dir/2008/68/oj/eng) covers. The draft lists road, rail and inland waterways. [Opening the citation](https://leobbaroni.github.io/wnti-knowledge-assistant/#source) reveals why the route matters. Article 1(1)(c) makes [an exception for this crossing](https://leobbaroni.github.io/wnti-knowledge-assistant/#exception).
+Our study started with a practical question. If one carefully prepared search can produce a cited draft, **what do we gain from searching again, combining three drafts or revising the answer?**
 
-The reviewer can add the exception, check the revised text and [export a review copy](https://leobbaroni.github.io/wnti-knowledge-assistant/#review) in Word or PDF. The React and TypeScript interface connects to a Python service built with FastAPI. It combines keyword search with vector search in Qdrant across 36,639 passages.
+## What a reviewer can check
 
-## What the tests showed
+Take a ferry that only crosses a harbour. A draft might correctly list road, rail and inland waterways as the modes covered by [Directive 2008/68/EC](https://eur-lex.europa.eu/eli/dir/2008/68/oj/eng). For this route, the important detail is the exception in Article 1(1)(c).
 
-**What evidence did the model see?** We held the initial search results fixed for 35 questions. Changing how the assistant selected passages gave the drafting model 73 of the 111 required facts, up from 54.
+The reviewer can open the citation, read the surrounding provision and add that qualification to the draft. The assistant checks the saved revision again. An expert decides whether the evidence supports the revised wording and whether to approve it for external use.
 
-![The original selection covered 49% of required facts (54 of 111). The revised selection covered 66% (73 of 111).](media/coverage.svg)
+## How we built it
 
-**Was automatic revision worth the cost?** In a separate study, six workflows answered the same 50 questions, producing 300 answers. Only self-refinement significantly outscored the optimised single pass. It gained 0.026 on a 0–1 scale and used 60% more tokens. We also asked it for fuller answers, so the gain cannot be attributed to revision alone.
+| Design challenge | Our approach |
+| --- | --- |
+| Preserve context across document types | We kept legal provisions connected to their definitions and references. For reports and guidance, we used document structure to divide the text. Together the two routes produced **36,639 searchable passages** from 230 document packages. |
+| Find both exact references and related language | We combined BM25 keyword search with vector search in Qdrant. When a question named a source, the selection step could reserve space for passages from that source. |
+| Keep evidence visible during editing | The React and TypeScript workspace distinguishes passages the assistant found from passages the draft cites. A Python service built with FastAPI checks citations against the saved revision. |
 
-Our recommendation for WNTI is **one optimised pass by default**, with revision available when a missing detail could change the answer.
+[Follow a question through the system](docs/system.md) to see how five review depths use that evidence and what happens when a check fails.
 
-## Project team
+## What we learned
 
-Master’s in Business Analytics, Nova School of Business and Economics · 2026
+**Finding the right document is only the first step.** In one test, a search found the passage needed to answer a question about incident reporting. The original selection rules kept a different passage from the same document. Our revised rules kept the one that covered all three required points.
 
-- **Robert Connor Brown** · Assistant and workflows
-- **Matteo De Francesco** · Corpus and retrieval
-- **Leonardo Beça Baroni** · Evaluation and analysis
+Across 35 questions, we held the initial search fixed and changed how the assistant selected passages. The chart counts facts supported by the evidence that reached the drafting model, before it wrote a word.
 
-This is a demonstration of an academic prototype. The application, source collection and individual evaluation records remain private. The example is illustrative and does not constitute legal advice.
+![The earlier selection covered 54 of 111 required facts (49%). The revised selection covered 73 of 111 (66%).](media/coverage.svg)
+
+**More work brought a small, uneven gain.** In a separate comparison, six workflows answered the same 50 questions once each, producing 300 drafts. One workflow used the model’s own knowledge. We scored the 250 drafts that used retrieval on support for claims, citation choice, coverage and caveats.
+
+Only self-refinement significantly outscored the optimised single pass. It gained **0.0263 on a 0–1 scale** and used **60% more tokens** per answer. It scored higher on 28 questions, lower on 14 and tied on eight. We also asked for fuller answers, so the study could not isolate the effect of revision.
+
+We recommend **one optimised pass by default**, with revision available when an omission could change the meaning of the reply.
+
+## Explore the work
+
+| Resource | What you can examine |
+| --- | --- |
+| [Research note](research/README.md) | The study design, scoring rules, uncertainty and limits on what we can conclude |
+| [Passage selection](research/passage-selection.csv) | How often the model received evidence for individual facts and complete questions |
+| [Workflow results](research/workflows.csv) | Scores, token use, estimated model costs and paired comparisons for the six workflows |
+| [Plot the comparisons](research/plot.py) | A small Python script that draws the [interval chart](research/paired-effects.svg) from the aggregate results |
+
+## Paper and project team
+
+*Design and Evaluation of an Agentic Retrieval-Augmented Knowledge Support System for Nuclear Transport*
+
+Master’s in Business Analytics · Nova School of Business and Economics · December 2026
+
+| Author | Contribution |
+| --- | --- |
+| Robert Connor Brown | Assistant design and model workflows |
+| Matteo De Francesco | Document processing and retrieval |
+| Leonardo Beça Baroni | Evaluation design and analysis |
+
+This Work Project was carried out with WNTI under the supervision of Nuno André da Silva.
+
+The [trailer](media/trailer.mp4?raw=true) and [walkthrough](media/walkthrough.mp4?raw=true) are available as MP4s. The online walkthrough has [English captions](media/walkthrough.en.vtt) and uses an AI version of Leonardo Beça Baroni’s voice.
+
+This repository presents the academic prototype and aggregate findings. The application, source collection and individual answer records remain private. The example illustrates the review process and does not constitute legal advice.
