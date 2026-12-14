@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360"
+     role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">Required facts delivered to the drafter across 35 questions</title>
+  <desc id="description">Each mark represents one required fact. The original selection delivered 54 of 111 facts (49%). The revised selection delivered 73 of 111 (66%). Mint marks show the facts delivered.</desc>
+  <rect width="960" height="360" fill="#05282c"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="42" letter-spacing="-0.8" fill="#fff">
+    <g>
+      <text x="34" y="77">Original selection</text>
+      <text x="746" y="77" text-anchor="end" fill="#d0ece4">54 / 111</text>
+      <text x="926" y="79" text-anchor="end" fill="#76ffc8" font-size="60" font-weight="700" letter-spacing="-1.8">49%</text>
+      <g transform="translate(44 104) skewX(-9)" fill="none" stroke-width="4.5">
+        <path stroke="#76ffc8" d="
+          M0 0V52 M8 0V52 M16 0V52 M24 0V52 M32 0V52 M40 0V52 M48 0V52 M56 0V52 M64 0V52 M72 0V52
+          M80 0V52 M88 0V52 M96 0V52 M104 0V52 M112 0V52 M120 0V52 M128 0V52 M136 0V52 M144 0V52 M152 0V52
+          M160 0V52 M168 0V52 M176 0V52 M184 0V52 M192 0V52 M200 0V52 M208 0V52 M216 0V52 M224 0V52 M232 0V52
+          M240 0V52 M248 0V52 M256 0V52 M264 0V52 M272 0V52 M280 0V52 M288 0V52 M296 0V52 M304 0V52 M312 0V52
+          M320 0V52 M328 0V52 M336 0V52 M344 0V52 M352 0V52 M360 0V52 M368 0V52 M376 0V52 M384 0V52 M392 0V52
+          M400 0V52 M408 0V52 M416 0V52 M424 0V52"/>
+        <path stroke="#4b7c77" d="
+          M432 0V52 M440 0V52 M448 0V52 M456 0V52 M464 0V52 M472 0V52
+          M480 0V52 M488 0V52 M496 0V52 M504 0V52 M512 0V52 M520 0V52 M528 0V52 M536 0V52 M544 0V52 M552 0V52
+          M560 0V52 M568 0V52 M576 0V52 M584 0V52 M592 0V52 M600 0V52 M608 0V52 M616 0V52 M624 0V52 M632 0V52
+          M640 0V52 M648 0V52 M656 0V52 M664 0V52 M672 0V52 M680 0V52 M688 0V52 M696 0V52 M704 0V52 M712 0V52
+          M720 0V52 M728 0V52 M736 0V52 M744 0V52 M752 0V52 M760 0V52 M768 0V52 M776 0V52 M784 0V52 M792 0V52
+          M800 0V52 M808 0V52 M816 0V52 M824 0V52 M832 0V52 M840 0V52 M848 0V52 M856 0V52 M864 0V52 M872 0V52
+          M880 0V52"/>
+      </g>
+    </g>
+    <g transform="translate(0 164)">
+      <text x="34" y="77">Revised selection</text>
+      <text x="746" y="77" text-anchor="end" fill="#d0ece4">73 / 111</text>
+      <text x="926" y="79" text-anchor="end" fill="#76ffc8" font-size="60" font-weight="700" letter-spacing="-1.8">66%</text>
+      <g transform="translate(44 104) skewX(-9)" fill="none" stroke-width="4.5">
+        <path stroke="#76ffc8" d="
+          M0 0V52 M8 0V52 M16 0V52 M24 0V52 M32 0V52 M40 0V52 M48 0V52 M56 0V52 M64 0V52 M72 0V52
+          M80 0V52 M88 0V52 M96 0V52 M104 0V52 M112 0V52 M120 0V52 M128 0V52 M136 0V52 M144 0V52 M152 0V52
+          M160 0V52 M168 0V52 M176 0V52 M184 0V52 M192 0V52 M200 0V52 M208 0V52 M216 0V52 M224 0V52 M232 0V52
+          M240 0V52 M248 0V52 M256 0V52 M264 0V52 M272 0V52 M280 0V52 M288 0V52 M296 0V52 M304 0V52 M312 0V52
+          M320 0V52 M328 0V52 M336 0V52 M344 0V52 M352 0V52 M360 0V52 M368 0V52 M376 0V52 M384 0V52 M392 0V52
+          M400 0V52 M408 0V52 M416 0V52 M424 0V52 M432 0V52 M440 0V52 M448 0V52 M456 0V52 M464 0V52 M472 0V52
+          M480 0V52 M488 0V52 M496 0V52 M504 0V52 M512 0V52 M520 0V52 M528 0V52 M536 0V52 M544 0V52 M552 0V52
+          M560 0V52 M568 0V52 M576 0V52"/>
+        <path stroke="#4b7c77" d="
+          M584 0V52 M592 0V52 M600 0V52 M608 0V52 M616 0V52 M624 0V52 M632 0V52
+          M640 0V52 M648 0V52 M656 0V52 M664 0V52 M672 0V52 M680 0V52 M688 0V52 M696 0V52 M704 0V52 M712 0V52
+          M720 0V52 M728 0V52 M736 0V52 M744 0V52 M752 0V52 M760 0V52 M768 0V52 M776 0V52 M784 0V52 M792 0V52
+          M800 0V52 M808 0V52 M816 0V52 M824 0V52 M832 0V52 M840 0V52 M848 0V52 M856 0V52 M864 0V52 M872 0V52
+          M880 0V52"/>
+      </g>
+    </g>
+  </g>
+</svg>
