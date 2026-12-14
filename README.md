@@ -68,6 +68,6 @@ Master’s in Business Analytics · Nova School of Business and Economics · Dec
 
 This Work Project was carried out with WNTI under the supervision of Nuno André da Silva.
 
-The [trailer](media/trailer.mp4?raw=true) and [walkthrough](media/walkthrough.mp4?raw=true) are available as MP4s. The online walkthrough has [English captions](media/walkthrough.en.vtt) and uses an AI version of Leonardo Beça Baroni’s voice.
+The [trailer](media/trailer.mp4?raw=true) and [walkthrough](media/walkthrough.mp4?raw=true) are available as MP4s. The online walkthrough has [English captions](media/walkthrough.en.vtt).
 
 This repository presents the academic prototype and aggregate findings. The application, source collection and individual answer records remain private. The example illustrates the review process and does not constitute legal advice.
